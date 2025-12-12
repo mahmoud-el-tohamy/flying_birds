@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>day7 task 4</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background-image: url(background.jpg);
+        background-size: cover;
+        background-position: center;
+        overflow: hidden;
+      }
+      #counterContainer {
+        font-size: 50px;
+        position: fixed;
+        right: 80px;
+        top: 50px;
+        text-align: center;
+        color: white;
+      }
+      #birds-root {
+        position: fixed;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+      }
+      .bird {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        font-size: 28px;
+        transition: 1s;
+        will-change: transform;
+      }
+
+      @keyframes fly-right {
+        from {
+          transform: translateX(-20vw);
+        }
+        to {
+          transform: translateX(120vw);
+        }
+      }
+
+      @keyframes fly-left {
+        from {
+          transform: translateX(120vw) scaleX(-1);
+        }
+        to {
+          transform: translateX(-20vw) scaleX(-1);
+        }
+      }
+      @keyframes killed {
+        from {
+        }
+        to {
+          transform: translateY(120vh);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="counterContainer">
+        Score:
+      <div id="counter">0</div>
+    </div>
+    <div id="birds-root"></div>
+    <script src="main.js"></script>
+  </body>
+</html>
